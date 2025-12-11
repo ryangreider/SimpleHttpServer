@@ -11,7 +11,7 @@ public class simpleServerDate {
         while(true){
             try(Socket socket = server.accept()){
                 Date today = new Date();
-                String response = "HTTP: 200 OK\n" + today;
+                String response = "HTTP/1.1 200 OK\r\n\r\n" + today;
                 socket.getOutputStream().write(response.getBytes("UTF-8"));
             }
         }
